@@ -198,7 +198,7 @@
     {label}
     <Tooltip.Root>
       <Tooltip.Trigger aria-label={label} class="text-muted-foreground hover:text-foreground cursor-help rounded-full">
-        <CircleQuestionMark class="size-3.5" />
+        <CircleQuestionMark class="size-4" />
       </Tooltip.Trigger>
       <Tooltip.Content class="max-w-64" sideOffset={5}>{explanation}</Tooltip.Content>
     </Tooltip.Root>
@@ -210,7 +210,7 @@
   <div class="grid gap-5 border-y py-4 sm:grid-cols-2">
     <fieldset>
       <legend class="mb-2 text-sm font-medium">
-        {@render controlLabel($t("Range"), $t("How many days the chart shows, counting back from today."))}
+        {@render controlLabel($t("Range"), $t("The chart shows the last %count days, including today.", { count: String(rangeDays) }))}
       </legend>
       <div class="inline-flex flex-wrap rounded-md border p-1" role="group" aria-label={$t("Range")}>
         {#each rangeOptions as days (days)}
@@ -230,7 +230,12 @@
 
     <fieldset class="sm:justify-self-end">
       <legend class="mb-2 text-sm font-medium">
-        {@render controlLabel($t("Average window"), $t("With 7 days selected, each point shows average uptime for that day and the previous 6 days."))}
+        {@render controlLabel(
+          $t("Average window"),
+          averageDays === 1
+            ? $t("Each point shows uptime for that day only.")
+            : $t("Each point shows average uptime over the %count days ending on that date.", { count: String(averageDays) })
+        )}
       </legend>
       <div class="inline-flex flex-wrap rounded-md border p-1" role="group" aria-label={$t("Average window")}>
         {#each availableAverageOptions as days (days)}
