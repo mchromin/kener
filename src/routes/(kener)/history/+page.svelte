@@ -6,6 +6,8 @@
   import { selectedTimezone } from "$lib/stores/timezone";
   import { getEndOfDayAtTz } from "$lib/client/datetime";
   import Search from "@lucide/svelte/icons/search";
+  import CircleQuestionMark from "@lucide/svelte/icons/circle-question-mark";
+  import * as Tooltip from "$lib/components/ui/tooltip/index.js";
   import Plus from "@lucide/svelte/icons/plus";
   import X from "@lucide/svelte/icons/x";
   import { calculateMovingAverage, nearestHistoryPoint, uptimeTicks, type UptimePoint } from "$lib/client/history-chart";
@@ -191,11 +193,25 @@
   <title>{$t("Uptime history")} - {data.siteName}</title>
 </svelte:head>
 
+{#snippet controlLabel(label: string, explanation: string)}
+  <span class="inline-flex items-center gap-1">
+    {label}
+    <Tooltip.Root>
+      <Tooltip.Trigger aria-label={label} class="text-muted-foreground hover:text-foreground cursor-help rounded-full">
+        <CircleQuestionMark class="size-3.5" />
+      </Tooltip.Trigger>
+      <Tooltip.Content class="max-w-64" sideOffset={5}>{explanation}</Tooltip.Content>
+    </Tooltip.Root>
+  </span>
+{/snippet}
+
 <section class="relative left-1/2 flex w-[min(96rem,calc(100vw-3rem))] min-w-full -translate-x-1/2 flex-col gap-6 pb-8">
 
   <div class="grid gap-5 border-y py-4 sm:grid-cols-2">
     <fieldset>
-      <legend class="mb-2 text-sm font-medium">{$t("Range")}</legend>
+      <legend class="mb-2 text-sm font-medium">
+        {@render controlLabel($t("Range"), $t("How many days the chart shows, counting back from today."))}
+      </legend>
       <div class="inline-flex flex-wrap rounded-md border p-1" role="group" aria-label={$t("Range")}>
         {#each rangeOptions as days (days)}
           <button
@@ -213,7 +229,9 @@
     </fieldset>
 
     <fieldset class="sm:justify-self-end">
-      <legend class="mb-2 text-sm font-medium">{$t("Average window")}</legend>
+      <legend class="mb-2 text-sm font-medium">
+        {@render controlLabel($t("Average window"), $t("With 7 days selected, each point shows average uptime for that day and the previous 6 days."))}
+      </legend>
       <div class="inline-flex flex-wrap rounded-md border p-1" role="group" aria-label={$t("Average window")}>
         {#each availableAverageOptions as days (days)}
           <button

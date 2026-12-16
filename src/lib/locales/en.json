@@ -8,6 +8,8 @@
     "Remove monitor": "Remove monitor",
     "Range": "Range",
     "Average window": "Average window",
+    "How many days the chart shows, counting back from today.": "How many days the chart shows, counting back from today.",
+    "With 7 days selected, each point shows average uptime for that day and the previous 6 days.": "With 7 days selected, each point shows average uptime for that day and the previous 6 days.",
     "Selected: %count": "Selected: %count",
     "Maximum %count monitors": "Maximum %count monitors",
     "day": "day",
